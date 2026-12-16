@@ -496,6 +496,8 @@ def _mgk_build_config_impl(ctx):
 DEVICE_MODULES_PATH="\\$(srctree)/\\$(DEVICE_MODULES_REL_DIR)"
 DEVCIE_MODULES_INCLUDE="-I\\$(DEVICE_MODULES_PATH)/include"
 """)
+    # w612: keep going on compile errors so one run reports every failing module
+    content.append("export MAKEFLAGS=\"${MAKEFLAGS} -k\"")
     if ctx.attr.gki_mixed_build or (ctx.attr.build_variant != "ack"):
         defconfig = []
         defconfig.append("${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig")
