@@ -320,8 +320,8 @@ def define_mgk(
                 }),
                 strip_modules=True,
                 outs = DEFAULT_GKI_OUTS + ["certs/signing_key.x509"],
-                module_outs = _dedupe(common_eng_modules if ack_build == "eng" else common_userdebug_modules if ack_build == "userdebug" else common_user_modules if ack_build == "user" else []),
-                module_implicit_outs = _dedupe(common_modules if ack_build == "ack" else []),
+                module_outs = _dedupe([]),
+                module_implicit_outs = _dedupe(common_user_modules if ack_build == "user" else common_modules),
                 base_kernel = None,
                 module_signing_key = select({
                     "//build/bazel_mgk_rules:kernel_version_6.12"     : "//kernel_device_modules-{}:certs/mtk_signing_key.pem".format("6.12"),
