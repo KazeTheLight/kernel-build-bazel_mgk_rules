@@ -221,7 +221,7 @@ def define_mgk(
                 strip_modules=True,
                 outs = DEFAULT_GKI_OUTS + ["certs/signing_key.x509"],
                 module_outs = [],
-                module_implicit_outs = common_modules if ack_build == "ack" else [],
+                module_implicit_outs = [],
                 base_kernel = None,
                 module_signing_key = "//kernel_device_modules-6.6:certs/mtk_signing_key.pem",
                 trim_nonlisted_kmi = False,
