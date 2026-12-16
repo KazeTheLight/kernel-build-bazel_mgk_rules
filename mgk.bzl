@@ -565,3 +565,11 @@ mgk_build_config = rule(
         ),
     },
 )
+_W612_EXTRA_OUTS = [
+    "drivers/soc/mediatek/mtk-socinfo.ko",
+    "drivers/firmware/arm_ffa/ffa-core.ko",
+    "drivers/firmware/arm_ffa/ffa-module.ko",
+    "drivers/mmc/core/mmc_block.ko",
+    "block/bfq.ko",
+    "drivers/misc/rpmb-core.ko",
+]
